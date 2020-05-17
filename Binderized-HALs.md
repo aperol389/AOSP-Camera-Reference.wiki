@@ -1,0 +1,1 @@
+Android requires the following HALS to to be binderized on all Android devices regardless of whether they are launch devices or upgrade devices:
