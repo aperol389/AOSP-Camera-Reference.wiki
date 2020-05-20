@@ -47,5 +47,17 @@ m -j hidl-gen
 hidl-gen -o $LOC -Lc++-impl -randroid.hardware:hardware/interfaces \
 
 ```
+## HIDL编译流程
+### 1.准备工作
+AOSP源码，保证AOSP已经全编译；
+* source build/envset.sh
+* lunch
+* make
+### 2.hidl-gen命令安装
+* make hidl-gen
+系统定义的所有的.hal接口，都是通过hidl-gen工具转换成对应的代码。hidl-gen源码路径：system/tools/hidl，是在ubuntu上可执行的二进制文件。
+使用方法：hidl-gen -o output-path -L language (-r interface-root) fqname
+example：hidl-gen -o hardware/interface/gunder/1.0/default/ -Lc++-imple -randroid.hardware:hardware/interfaces-randroid.hidl:system/libhidl/transport android.hardware.gunder@1.0
+参数说明：
 
 
